@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benchmark: SpecScout compared with manual research | SpecScout</title>
+    <meta name="description" content="How well does SpecScout find product data? Measured on 86 products and 1,656 specs, side by side with manual research. Every number, the method and the raw data.">
+    <link rel="canonical" href="https://anora-systems.com/en/benchmark">
+    <link rel="alternate" hreflang="de" href="https://anora-systems.com/benchmark">
+    <link rel="alternate" hreflang="en" href="https://anora-systems.com/en/benchmark">
+    <link rel="alternate" hreflang="x-default" href="https://anora-systems.com/en/benchmark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Anora Systems">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:url" content="https://anora-systems.com/en/benchmark">
+    <meta property="og:title" content="Benchmark: SpecScout compared with manual research | SpecScout">
+    <meta property="og:description" content="How well does SpecScout find product data? Measured on 86 products and 1,656 specs, side by side with manual research. Every number, the method and the raw data.">
+    <meta property="og:image" content="https://anora-systems.com/media/social-share-en.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" sizes="512x512" href="https://anora-systems.com/media/favicon-512.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://anora-systems.com/media/favicon-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://anora-systems.com/media/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://anora-systems.com/media/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://anora-systems.com/media/favicon-180.png">
+
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<body class="font-sans text-slate-800 antialiased bg-white flex flex-col min-h-screen">
+
+    <nav class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur print:!border-0" aria-label="Menu">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8 print:!p-0">
+
+            <a href="./" class="flex shrink-0 items-center gap-3">
+                <img src="../media/logo.png" alt="Anora Systems" class="h-10 w-auto md:h-12">
+                <span class="hidden h-8 w-px bg-gray-200 sm:block print:hidden" aria-hidden="true"></span>
+                <span class="hidden font-outfit text-xl tracking-tight text-anoraBlue sm:block print:hidden">Spec<span class="text-anoraTeal">Scout</span></span>
+            </a>
+
+            <!-- In print (the AGB PDFs) only the logo stays, as with the back-link header the legal pages had before 27 Oct -->
+            <div class="flex items-center gap-2 lg:gap-4 xl:gap-6 print:hidden">
+                <div data-nav-menu class="hidden items-center gap-6 xl:flex">
+                    <a href="./" class="text-sm font-medium text-gray-600 transition hover:text-anoraTeal">Product</a>
+                    <a href="benchmark" aria-current="page" class="text-sm font-medium text-anoraTeal transition hover:text-anoraTeal">Benchmark</a>
+                    <a href="recommerce" class="text-sm font-medium text-gray-600 transition hover:text-anoraTeal">Re-commerce</a>
+                    <a href="pricing" class="text-sm font-medium text-gray-600 transition hover:text-anoraTeal">Pricing</a>
+                    <a href="api-documentation" class="text-sm font-medium text-gray-600 transition hover:text-anoraTeal">API documentation</a>
+                    <a href="contact" class="text-sm font-medium text-gray-600 transition hover:text-anoraTeal">Contact</a>
+                </div>
+
+                <a href="https://dashboard.anora-systems.com/auth/login" class="hidden text-sm font-medium text-anoraBlue transition hover:text-anoraTeal md:inline-block">Log in</a>
+                <a href="https://specscout.anora-systems.com/access" class="hidden rounded-brand bg-anoraOrange px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-anoraOrangeHover focus:outline-none focus-visible:ring-2 focus-visible:ring-anoraOrange focus-visible:ring-offset-2 sm:inline-block">Start free</a>
+
+                <div class="flex shrink-0 rounded-md bg-gray-100 p-0.5 text-[11px]">
+                    <a href="../benchmark" hreflang="de" class="px-2 py-0.5 font-medium text-gray-500 transition hover:text-anoraTeal">DE</a>
+                    <span class="rounded bg-white px-2 py-0.5 font-bold text-anoraBlue shadow-sm" aria-current="true">EN</span>
+                </div>
+
+                <button id="mobile-menu-btn" type="button" class="rounded-md p-2 text-gray-600 transition hover:text-anoraTeal focus:outline-none focus-visible:ring-2 focus-visible:ring-anoraTeal xl:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+                    <span data-menu-icon="open"><svg class="lucide lucide-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></span>
+                    <span data-menu-icon="close" class="hidden"><svg class="lucide lucide-x h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" data-nav-menu class="absolute left-0 hidden w-full border-b border-gray-200 bg-white shadow-lg xl:hidden">
+            <div class="mx-auto max-w-7xl space-y-1 px-4 pb-6 pt-2 sm:px-6">
+                <a href="./" class="block rounded-md px-2 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-anoraTeal">Product</a>
+                <a href="benchmark" aria-current="page" class="block rounded-md px-2 py-2 text-base font-medium text-anoraTeal hover:bg-gray-50">Benchmark</a>
+                <a href="recommerce" class="block rounded-md px-2 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-anoraTeal">Re-commerce</a>
+                <a href="pricing" class="block rounded-md px-2 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-anoraTeal">Pricing</a>
+                <a href="api-documentation" class="block rounded-md px-2 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-anoraTeal">API documentation</a>
+                <a href="contact" class="block rounded-md px-2 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-anoraTeal">Contact</a>
+                <!-- The bar itself shows "Log in" from md and "Start free" from sm, so the menu repeats them only below that -->
+                <a href="https://dashboard.anora-systems.com/auth/login" class="block rounded-md px-2 py-2 text-base font-medium text-anoraBlue hover:bg-gray-50 md:hidden">Log in</a>
+                <div class="pt-3 sm:hidden">
+                    <a href="https://specscout.anora-systems.com/access" class="block w-full rounded-brand bg-anoraOrange px-4 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-anoraOrangeHover">Start free</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script src="../js/nav-menu.js"></script>
+
+
+    <main>
+
+    <header class="bg-anoraBlue text-white">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 md:pb-20 md:pt-[88px] lg:grid-cols-2 lg:gap-14 lg:px-8">
+            <div class="flex min-w-0 flex-col gap-5">
+                <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-anoraTeal">Benchmark</p>
+                <h1 class="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-[50px]">Same quality as manual research. In minutes, not hours.</h1>
+                <p class="text-lg leading-relaxed text-onBlue md:text-[19px]">We measured SpecScout on 86 current products from 22 categories and compared every single spec with manual research that was itself AI-assisted: each spec came with an AI suggestion and matching source pages.</p>
+                <p class="text-sm text-onBlue">Measured 28 November 2026</p>
+            </div>
+
+            <!-- Time calculator: js/time-calculator.js; without JavaScript it shows the values for 100 products -->
+            <div class="min-w-0 rounded-xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-sm" data-time-calculator data-seconds="18.5" data-parallel="3" data-manual-minutes="23.0135">
+                <div class="mb-5 flex items-center justify-between gap-3">
+                    <div class="flex gap-2" aria-hidden="true">
+                        <span class="h-3 w-3 rounded-full bg-red-500"></span>
+                        <span class="h-3 w-3 rounded-full bg-yellow-500"></span>
+                        <span class="h-3 w-3 rounded-full bg-green-500"></span>
+                    </div>
+                    <p class="text-xs text-onBlueMuted">SpecScout · Time calculator</p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <label for="calc-count" class="flex flex-wrap items-baseline gap-x-2.5 gap-y-2 text-[22px] font-bold leading-snug">
+                        <span>Time needed for</span>
+                        <input id="calc-count" data-count type="number" inputmode="numeric" min="1" max="100000" step="1" value="100" class="h-11 w-32 rounded-lg border border-white/35 bg-anoraBlue/60 px-3 text-right text-[22px] font-bold tabular-nums text-white [appearance:textfield] focus:outline-none focus-visible:ring-2 focus-visible:ring-anoraTeal [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
+                        <span>products</span>
+                    </label>
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Quick picks">
+                        <button type="button" data-preset="10" aria-pressed="false" class="h-7 rounded-full border border-white/30 px-2.5 text-xs font-semibold tabular-nums text-onBlue transition hover:border-white hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-anoraBlue">10</button>
+                        <button type="button" data-preset="100" aria-pressed="true" class="h-7 rounded-full border border-white/30 px-2.5 text-xs font-semibold tabular-nums text-onBlue transition hover:border-white hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-anoraBlue">100</button>
+                        <button type="button" data-preset="500" aria-pressed="false" class="h-7 rounded-full border border-white/30 px-2.5 text-xs font-semibold tabular-nums text-onBlue transition hover:border-white hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-anoraBlue">500</button>
+                        <button type="button" data-preset="1000" aria-pressed="false" class="h-7 rounded-full border border-white/30 px-2.5 text-xs font-semibold tabular-nums text-onBlue transition hover:border-white hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-anoraBlue">1,000</button>
+                        <button type="button" data-preset="5000" aria-pressed="false" class="h-7 rounded-full border border-white/30 px-2.5 text-xs font-semibold tabular-nums text-onBlue transition hover:border-white hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-anoraBlue">5,000</button>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-col gap-4" aria-live="polite">
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <span class="text-[15px] font-semibold">With SpecScout</span>
+                            <span class="text-[30px] font-extrabold leading-none tracking-tight tabular-nums text-[#5FD3C9]" data-out="specscout">~10 min</span>
+                        </div>
+                        <div class="h-3 rounded-full bg-white/10" aria-hidden="true"><div class="h-3 w-[max(4px,var(--bar))] rounded-full bg-anoraTeal" style="--bar: 0.456%" data-out="bar"></div></div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <span class="text-[15px] font-semibold">By hand</span>
+                            <span class="flex flex-wrap items-baseline justify-end gap-x-2.5">
+                                <span class="text-[13px] tabular-nums text-onBlueMuted" data-out="days">≈ 4.8 working days</span>
+                                <span class="text-[30px] font-extrabold leading-none tracking-tight tabular-nums" data-out="manual">~38 h</span>
+                            </span>
+                        </div>
+                        <div class="h-3 rounded-full bg-onBlue" aria-hidden="true"></div>
+                    </div>
+                </div>
+
+                <p class="mt-6 flex items-start gap-3 rounded-[10px] border border-[#5FD3C9]/35 bg-anoraTeal/15 px-4 py-3.5 text-[15px] leading-normal"><svg class="lucide lucide-shield-check mt-0.5 h-5 w-5 shrink-0 text-[#5FD3C9]" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg><span><strong class="font-bold">Same quality:</strong> 92.2% of documented specs found, by hand 91.9%.</span></p>
+
+                <p class="mt-5 text-xs leading-normal text-onBlueMuted">With SpecScout: 18.5 s per product in the test, up to three products at a time, for example with <a href="https://specscout.anora-systems.com/batch-search" class="text-[#5FD3C9] underline-offset-2 hover:text-white hover:underline">batch search</a>. By hand: AI-assisted research, 23 min per product in the test, one product after the other. Time to check critical or uncertain values not included.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="border-b border-gray-200 bg-white" aria-label="Results at a glance">
+        <div class="mx-auto flex max-w-[75rem] flex-col gap-6 px-4 pb-8 pt-11 sm:px-6">
+            <div class="grid grid-cols-1 gap-y-6 sm:grid-cols-3 sm:divide-x sm:divide-gray-200">
+                <div class="flex flex-col items-center gap-1 px-3 text-center sm:px-5">
+                    <p class="text-[28px] font-extrabold leading-[1.1] tracking-tight tabular-nums text-anoraBlue md:text-[36px]">92.2%</p>
+                    <p class="text-sm text-gray-700">of documented specs found</p>
+                    <p class="mt-0.5 text-sm tabular-nums text-gray-600">Manual research: <span class="font-semibold text-gray-800">91.9%</span></p>
+                </div>
+                <div class="flex flex-col items-center gap-1 px-3 text-center sm:px-5">
+                    <p class="text-[28px] font-extrabold leading-[1.1] tracking-tight tabular-nums text-anoraBlue md:text-[36px]">94.9%</p>
+                    <p class="text-sm text-gray-700">of answers exactly right</p>
+                    <p class="mt-0.5 text-sm tabular-nums text-gray-600">Manual research: <span class="font-semibold text-gray-800">94.9%</span></p>
+                </div>
+                <div class="flex flex-col items-center gap-1 px-3 text-center sm:px-5">
+                    <p class="text-[28px] font-extrabold leading-[1.1] tracking-tight tabular-nums text-anoraBlue md:text-[36px]">18 s<sup class="text-[15px] text-anoraTealHover">*</sup></p>
+                    <p class="text-sm text-gray-700">per product</p>
+                    <p class="mt-0.5 text-sm tabular-nums text-gray-600">Manual research: <span class="font-semibold text-gray-800">~23 min</span></p>
+                    <p class="mt-4 text-center text-[11px] leading-normal text-gray-400">* Time to check critical or uncertain values not included.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-14 md:py-20">
+        <div class="mx-auto flex max-w-[75rem] flex-col gap-7 px-4 sm:px-6">
+            <div class="flex max-w-3xl flex-col gap-3">
+                <h2 class="text-3xl font-bold leading-tight text-anoraBlue">SpecScout and manual research, side by side</h2>
+                <p class="text-[17px] leading-relaxed text-gray-700">Both answered the same 1,656 specs: weight, battery life, processor, ports, colours and much more. Every answer was graded against the same reviewed reference.</p>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-gray-200">
+                <table class="data-table">
+                    <thead><tr><th scope="col" class="sm:w-3/5"><span class="sr-only">Measure</span></th><th scope="col" class="v ss">SpecScout</th><th scope="col" class="v">Manual research</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row" class="font-semibold text-anoraBlue">Found<span class="sm">Of the publicly documented specs: the share where the answer contains the right value</span></th><td class="v ss font-bold text-anoraBlue">92.2%</td><td class="v">91.9%</td></tr>
+                        <tr><th scope="row" class="font-semibold text-anoraBlue">Right when it answers<span class="sm">The share of answers with exactly the right values, nothing more and nothing less</span></th><td class="v ss font-bold text-anoraBlue">94.9%</td><td class="v font-bold text-anoraBlue">94.9%</td></tr>
+                        <tr><th scope="row" class="font-semibold text-anoraBlue">Completely wrong<span class="sm">The share of answers without a single right value</span></th><td class="v ss font-bold text-anoraBlue">2.8%</td><td class="v">3.6%</td></tr>
+                        <tr><th scope="row" class="font-semibold text-anoraBlue">Time per product</th><td class="v ss font-bold text-anoraBlue">18 s*</td><td class="v">~23 min</td></tr>
+                        <tr><th scope="row" class="font-semibold text-anoraBlue">Time for 100 products</th><td class="v ss font-bold text-anoraBlue">~10 min**</td><td class="v">~38 h</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex flex-col gap-1 text-[13px] leading-normal text-gray-500">
+                <p>* Time to check critical or uncertain values not included.</p>
+                <p>** With parallel research of three products at a time, for example using <a href="https://specscout.anora-systems.com/batch-search" class="font-medium text-anoraTealHover hover:underline">batch search</a>. Time to check critical or uncertain values not included.</p>
+            </div>
+            <p class="max-w-3xl text-[17px] leading-relaxed text-gray-700">In short: just as thorough and just as precise, with 18 seconds instead of about 23 minutes of research per product.</p>
+        </div>
+    </section>
+
+    <section class="border-y border-gray-200 bg-gray-50 py-14 md:py-20">
+        <div class="mx-auto grid max-w-[75rem] grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-2">
+            <div class="flex min-w-0 flex-col gap-5">
+                <h2 class="text-3xl font-bold leading-tight text-anoraBlue">Confidence you can rely on</h2>
+                <p class="text-[17px] leading-relaxed text-gray-700">Every value SpecScout returns has a confidence between 0 and 1. It predicts how likely the value is to be right: ideally, a value with confidence 0.9 is right 9 times out of 10, one with 0.8 8 times out of 10.</p>
+                <p class="text-[17px] leading-relaxed text-gray-700"><strong class="text-anoraBlue">In the test, the prediction holds.</strong> On average, the stated confidence is only 0.5 percentage points away from the share of values that are actually right.</p>
+                <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                    <table class="data-table text-sm">
+                        <thead><tr><th scope="col">Confidence</th><th scope="col" class="v">Average stated</th><th scope="col" class="v">Actually right</th><th scope="col" class="v">Values</th></tr></thead>
+                        <tbody>
+                            <tr><td class="whitespace-nowrap tabular-nums">0.97–1.00</td><td class="v">0.99</td><td class="v font-semibold text-anoraBlue">98.7%</td><td class="v">1,254 <span class="block sm:inline">(78%)</span></td></tr>
+                            <tr><td class="whitespace-nowrap tabular-nums">0.95–0.97</td><td class="v">0.96</td><td class="v font-semibold text-anoraBlue">94.7%</td><td class="v">95 <span class="block sm:inline">(6%)</span></td></tr>
+                            <tr><td class="whitespace-nowrap tabular-nums">0.90–0.95</td><td class="v">0.93</td><td class="v font-semibold text-anoraBlue">91.9%</td><td class="v">90 <span class="block sm:inline">(6%)</span></td></tr>
+                            <tr><td class="whitespace-nowrap tabular-nums">0.85–0.90</td><td class="v">0.87</td><td class="v font-semibold text-anoraBlue">86.8%</td><td class="v">81 <span class="block sm:inline">(5%)</span></td></tr>
+                            <tr><td class="whitespace-nowrap tabular-nums">0.80–0.85</td><td class="v">0.83</td><td class="v font-semibold text-anoraBlue">80.0%</td><td class="v">20 <span class="block sm:inline">(1%)</span></td></tr>
+                            <tr><td class="whitespace-nowrap tabular-nums">0.70–0.80</td><td class="v">0.74</td><td class="v font-semibold text-anoraBlue">69.8%</td><td class="v">44 <span class="block sm:inline">(3%)</span></td></tr>
+                            <tr><td class="whitespace-nowrap tabular-nums">below 0.70</td><td class="v">0.58</td><td class="v font-semibold text-anoraBlue">63.6%</td><td class="v">34 <span class="block sm:inline">(2%)</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-[13px] leading-normal text-gray-500">Below 0.85 there are only a few values, so the numbers there are less exact.</p>
+            </div>
+
+            <div class="flex min-w-0 flex-col gap-5">
+                <figure class="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white px-5 pb-4 pt-6">
+                    <figcaption class="text-sm font-semibold text-anoraBlue">Stated confidence and actual hit rate, per band</figcaption>
+                    <svg viewBox="0 0 500 500" class="block h-auto w-full" role="img" aria-label="Scatter chart: for every confidence band, the share of right values lies close to the diagonal on which stated confidence and hit rate are equal."><g fill="none" stroke="#E5E7EB" stroke-width="1"><line x1="70" y1="30" x2="470" y2="30"></line><line x1="150" y1="30" x2="150" y2="430"></line><line x1="70" y1="110" x2="470" y2="110"></line><line x1="230" y1="30" x2="230" y2="430"></line><line x1="70" y1="190" x2="470" y2="190"></line><line x1="310" y1="30" x2="310" y2="430"></line><line x1="70" y1="270" x2="470" y2="270"></line><line x1="390" y1="30" x2="390" y2="430"></line><line x1="70" y1="350" x2="470" y2="350"></line><line x1="470" y1="30" x2="470" y2="430"></line></g><line x1="70" y1="430" x2="470" y2="430" stroke="#9CA3AF" stroke-width="1"></line><line x1="70" y1="30" x2="70" y2="430" stroke="#9CA3AF" stroke-width="1"></line><line x1="70" y1="430" x2="470" y2="30" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="6 6"></line><text x="175" y="325" transform="rotate(-45 175 325)" font-size="13" fill="#6B7280" text-anchor="middle" dy="16">ideal: stated = right</text><g fill="#4B5563" font-size="12" text-anchor="middle"><text x="70" y="450">0.5</text><text x="150" y="450">0.6</text><text x="230" y="450">0.7</text><text x="310" y="450">0.8</text><text x="390" y="450">0.9</text><text x="470" y="450">1.0</text></g><g fill="#4B5563" font-size="12" text-anchor="end"><text x="62" y="434">50%</text><text x="62" y="354">60%</text><text x="62" y="274">70%</text><text x="62" y="194">80%</text><text x="62" y="114">90%</text><text x="62" y="34">100%</text></g><text x="270" y="486" font-size="13" fill="#374151" text-anchor="middle">Stated confidence (average per band)</text><text x="16" y="230" font-size="13" fill="#374151" text-anchor="middle" transform="rotate(-90 16 230)">Actually right</text><g stroke="#FFFFFF" stroke-width="2" fill="#00A99D"><circle cx="137.7" cy="320.9" r="6.3"><title>below 0.70: average 0.58 stated, 63.6% right (34 values)</title></circle><circle cx="265.3" cy="271.9" r="6.6"><title>0.70–0.80: average 0.74 stated, 69.8% right (44 values)</title></circle><circle cx="332.7" cy="190.0" r="5.8"><title>0.80–0.85: average 0.83 stated, 80.0% right (20 values)</title></circle><circle cx="366.7" cy="135.3" r="7.6"><title>0.85–0.90: average 0.87 stated, 86.8% right (81 values)</title></circle><circle cx="410.4" cy="95.1" r="7.8"><title>0.90–0.95: average 0.93 stated, 91.9% right (90 values)</title></circle><circle cx="439.8" cy="72.6" r="7.9"><title>0.95–0.97: average 0.96 stated, 94.7% right (95 values)</title></circle><circle cx="461.1" cy="40.2" r="18.0"><title>0.97–1.00: average 0.99 stated, 98.7% right (1,254 values)</title></circle></g><g font-size="12" fill="#4B5563"><text x="125.4" y="324.9" text-anchor="end">n = 34</text><text x="277.9" y="275.9">n = 44</text><text x="344.5" y="194.0">n = 20</text><text x="380.3" y="139.3">n = 81</text><text x="437.1" y="44.2" text-anchor="end">78% of all values</text></g></svg>
+                    <p class="text-[13px] leading-normal text-gray-500">One dot per confidence band; the bigger the dot, the more values stand behind it (n). A dot on the diagonal means the confidence is exactly right. Below 0.85 only 20 to 44 values stand behind each dot. The deviations there are within the random variation to be expected with so few values.</p>
+                    <div class="mt-2 grid grid-cols-1 gap-3 border-t border-gray-200 pt-4 sm:grid-cols-2">
+                        <div class="flex flex-col gap-1">
+                            <p class="text-[13px] text-gray-600">Average deviation</p>
+                            <p class="text-2xl font-extrabold leading-tight text-anoraBlue tabular-nums">0.5 points</p>
+                            <p class="text-[13px] leading-normal text-gray-500">How far the stated confidence lies from the actual hit rate on average. 0 would be perfect.</p>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <p class="text-[13px] text-gray-600">AUROC</p>
+                            <p class="text-2xl font-extrabold leading-tight text-anoraBlue tabular-nums">0.83</p>
+                            <p class="text-[13px] leading-normal text-gray-500">How well the confidence separates right from wrong values: 0.5 would be chance, 1 would be perfect.</p>
+                        </div>
+                    </div>
+                </figure>
+                <p class="text-[15px] leading-relaxed text-gray-700">When you review the results, the confidence shows where a closer look pays off most: the values with lower confidence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-14 md:py-20">
+        <div class="mx-auto grid max-w-[75rem] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+            <div class="flex min-w-0 flex-col gap-4">
+                <h2 class="text-3xl font-bold leading-tight text-anoraBlue">Not just on average</h2>
+                <p class="text-[17px] leading-relaxed text-gray-700">A good average can hide weak cases. So, per product as well: for 9 out of 10 products, SpecScout finds at least 85.5% of the documented specs. Manual research: 83.1%.</p>
+                <p class="text-[15px] leading-relaxed text-gray-600">One product stayed empty: for a desktop PC, SpecScout found no second source and therefore returned no values (<a href="#weaker" class="font-medium text-anoraTealHover hover:underline">more below</a>).</p>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div class="flex flex-col gap-2 rounded-xl border border-anoraTeal/30 bg-anoraTeal/10 p-6">
+                    <p class="text-[13px] font-semibold uppercase tracking-wider text-anoraTealHover">SpecScout</p>
+                    <p class="text-[44px] font-extrabold leading-none text-anoraBlue tabular-nums">85.5%</p>
+                    <p class="text-sm leading-normal text-gray-700">found at least, for 9 out of 10 products</p>
+                </div>
+                <div class="flex flex-col gap-2 rounded-xl border border-gray-200 bg-gray-50 p-6">
+                    <p class="text-[13px] font-semibold uppercase tracking-wider text-gray-600">Manual research</p>
+                    <p class="text-[44px] font-extrabold leading-none text-gray-700 tabular-nums">83.1%</p>
+                    <p class="text-sm leading-normal text-gray-700">found at least, for 9 out of 10 products</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="weaker" class="scroll-mt-20 border-y border-gray-200 bg-gray-50 py-14 md:py-20">
+        <div class="mx-auto flex max-w-[75rem] flex-col gap-12 px-4 sm:px-6">
+            <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
+                <div class="flex min-w-0 flex-col gap-4">
+                    <h2 class="text-3xl font-bold leading-tight text-anoraBlue">Where SpecScout is weaker</h2>
+                    <p class="text-[17px] leading-relaxed text-gray-700">By kind of spec: how often is an answer right?</p>
+                    <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Kind of spec</th><th scope="col" class="v ss">SpecScout</th><th scope="col" class="v">Manual research</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row" class="font-medium">Numbers <span class="font-normal text-gray-500">(weight, power, battery life …)</span></th><td class="v ss">95.6%</td><td class="v">95.6%</td></tr>
+                                <tr><th scope="row" class="font-medium">Dimensions and other multi-part values</th><td class="v ss font-bold text-anoraBlue">98.2%</td><td class="v">95.5%</td></tr>
+                                <tr><th scope="row" class="font-medium">Yes/no features</th><td class="v ss font-bold text-anoraBlue">99.2%</td><td class="v">97.7%</td></tr>
+                                <tr><th scope="row" class="font-medium">Free text <span class="font-normal text-gray-500">(colours, processors, materials …)</span></th><td class="v ss">89.2%</td><td class="v font-bold text-anoraBlue">91.1%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-[17px] leading-relaxed text-gray-700"><strong class="text-anoraBlue">Free text</strong> is the biggest gap. Makers and shops often write the same value in different ways, and SpecScout does not recognise every spelling as the same value.</p>
+                </div>
+
+                <div class="flex min-w-0 flex-col gap-3.5 rounded-xl border border-anoraTeal/30 bg-white p-7">
+                    <div class="flex items-center gap-2.5">
+                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-brand bg-anoraTeal/10 text-anoraTealHover"><svg class="lucide lucide-list-filter h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20" /> <path d="M6 12h12" /> <path d="M9 19h6" /></svg></span>
+                        <h3 class="text-lg font-bold text-anoraBlue">Use options</h3>
+                    </div>
+                    <p class="text-[15px] leading-relaxed text-gray-700">To close this gap when using SpecScout, we recommend the use of options where possible. If the values a spec can take are known, such as material, connector type or colour, give them as a fixed choice (<a href="api-documentation#specs" class="font-medium text-anoraTealHover hover:underline">options</a>). SpecScout then maps every value it finds to one of these options, and different spellings disappear.</p>
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div class="flex flex-col gap-1 rounded-brand bg-gray-50 px-4 py-3.5">
+                            <p class="text-[13px] text-gray-600">Free text with options</p>
+                            <p class="text-[15px] text-gray-700 tabular-nums"><strong class="text-[22px] text-anoraBlue">92.0%</strong> · manual 92.8%</p>
+                        </div>
+                        <div class="flex flex-col gap-1 rounded-brand bg-gray-50 px-4 py-3.5">
+                            <p class="text-[13px] text-gray-600">Free text without options</p>
+                            <p class="text-[15px] text-gray-700 tabular-nums"><strong class="text-[22px] text-anoraBlue">80.7%</strong> · manual 85.9%</p>
+                        </div>
+                    </div>
+                    <p class="text-[13px] leading-normal text-gray-500">The numbers come from different specs and are not a controlled experiment, but they show the direction. And your shop's filters get consistent values straight away.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-[17px] font-bold text-anoraBlue">Products sold in several configurations</h3>
+                    <p class="text-[15px] leading-relaxed text-gray-700">Where shops list a model in several configurations, SpecScout sometimes takes values from a neighbouring one. This shows most clearly in the desktop PCs of the test: 89.1% of SpecScout's answers there were right, against 100% for manual research.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-[17px] font-bold text-anoraBlue">Better no answer than an unconfirmed one</h3>
+                    <p class="text-[15px] leading-relaxed text-gray-700">SpecScout returns a value only when it can be confirmed, usually by a second source. For one of the four PCs, rated hard in the test set, SpecScout found no second source page. So it returned no values at all for this product, but not a single wrong one either. We are working on SpecScout finding such products too in future.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-[17px] font-bold text-anoraBlue">By category</h3>
+                    <p class="text-[15px] leading-relaxed text-gray-700">SpecScout is ahead in 12 of 22 categories, level in 2 and behind in 8. With mostly four products per category, these are hints, not reliable results for single categories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-14 md:py-20">
+        <div class="mx-auto flex max-w-[75rem] flex-col gap-7 px-4 sm:px-6">
+            <div class="flex max-w-3xl flex-col gap-3">
+                <h2 class="text-3xl font-bold leading-tight text-anoraBlue">How fair is this comparison?</h2>
+                <p class="text-[17px] leading-relaxed text-gray-700">Three points favour manual research, one favours SpecScout.</p>
+            </div>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div class="flex flex-col gap-3 rounded-xl border border-gray-200 p-6">
+                    <h3 class="text-[17px] font-bold leading-snug text-anoraBlue">The reference comes from the manual research, but was checked against SpecScout</h3>
+                    <p class="text-[15px] leading-relaxed text-gray-700">Where SpecScout returned a different value, it was rechecked: in 54 of the 59 cases where the reference sided with manual research. Where SpecScout returned no value, checks were rarer, and an unnoticed error there counts as right for manual research.</p>
+                </div>
+                <div class="flex flex-col gap-3 rounded-xl border border-gray-200 p-6">
+                    <h3 class="text-[17px] font-bold leading-snug text-anoraBlue">Manual research was AI-assisted</h3>
+                    <p class="text-[15px] leading-relaxed text-gray-700">Each spec came with an AI suggestion and the source pages of earlier SpecScout searches. The roughly 23 minutes per product were measured with that help.</p>
+                </div>
+                <div class="flex flex-col gap-3 rounded-xl border border-gray-200 p-6">
+                    <h3 class="text-[17px] font-bold leading-snug text-anoraBlue">The manual research time is, if anything, measured too short</h3>
+                    <p class="text-[15px] leading-relaxed text-gray-700">Where more than 7 minutes passed between two entries, the gap counts as a break. That also removes genuinely long searches, for example in a PDF datasheet; they count only with the product's average time. The roughly 23 minutes per product are therefore more likely too low.</p>
+                </div>
+                <div class="flex flex-col gap-3 rounded-xl border border-anoraTeal/30 p-6">
+                    <h3 class="text-[17px] font-bold leading-snug text-anoraBlue">In SpecScout's favour: some specs were defined more precisely later</h3>
+                    <p class="text-[15px] leading-relaxed text-gray-700">For example, whether a device's storage counts with or without the operating system. SpecScout ran after these clarifications, the manual research partly before.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-t border-gray-200 bg-gray-50 py-14 md:py-20">
+        <div class="mx-auto flex max-w-[75rem] flex-col gap-10 px-4 sm:px-6">
+            <h2 class="text-3xl font-bold leading-tight text-anoraBlue">How we measured</h2>
+
+            <div class="flex flex-col gap-5">
+                <h3 class="text-xl font-bold text-anoraBlue">Test set</h3>
+                <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
+                    <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                        <table class="data-table text-sm">
+                            <tbody>
+                                <tr><th scope="row" class="w-1/3 font-medium text-gray-600">Products</th><td>86 current products from 67 brands</td></tr>
+                                <tr><th scope="row" class="font-medium text-gray-600">Categories</th><td>22, mostly four products each: one easy, two ordinary, one hard</td></tr>
+                                <tr><th scope="row" class="font-medium text-gray-600">Specs</th><td>1,660, on average 19 per product (8 to 46)</td></tr>
+                                <tr><th scope="row" class="font-medium text-gray-600">Kinds of spec</th><td>850 numbers (51%), 384 free text (23%), 306 yes/no (18%), 120 dimensions and other multi-part values (7%)</td></tr>
+                                <tr><th scope="row" class="font-medium text-gray-600">What there was to find</th><td>1,512 specs are publicly documented (91%), 92 are not documented (6%), 56 do not apply to the product (3%)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex min-w-0 flex-col gap-3 text-[15px] leading-relaxed text-gray-700">
+                        <p class="font-semibold text-anoraBlue">Difficulty levels</p>
+                        <p>The difficulty was set when the products were selected, that is before the research. What counted was how makers and shops publish the technical data.</p>
+                        <dl class="flex flex-col gap-3">
+                            <div><dt class="inline font-bold text-anoraBlue">Easy: </dt><dd class="inline">a manufacturer page with a clean spec table, repeated by many shops.</dd></div>
+                            <div><dt class="inline font-bold text-anoraBlue">Ordinary: </dt><dd class="inline">a decent manufacturer page, some specs only at shops.</dd></div>
+                            <div><dt class="inline font-bold text-anoraBlue">Hard: </dt><dd class="inline">the specs are mainly in a PDF datasheet or on a page with lots of marketing copy and few tables, or the brand sells mostly through retailers and has only a thin page of its own.</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                    <table class="data-table text-sm">
+                        <thead><tr><th scope="col" class="w-[28%]">Area</th><th scope="col">Categories</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row" class="font-semibold text-anoraBlue">Computers and screens</th><td>Desktop PCs, laptops, monitors, TVs</td></tr>
+                            <tr><th scope="row" class="font-semibold text-anoraBlue">Smartphones, tablets and wearables</th><td>Smartphones, tablets, smartwatches</td></tr>
+                            <tr><th scope="row" class="font-semibold text-anoraBlue">Audio</th><td>Wireless earbuds, Bluetooth speakers</td></tr>
+                            <tr><th scope="row" class="font-semibold text-anoraBlue">Cameras</th><td>Action cameras, mirrorless cameras*</td></tr>
+                            <tr><th scope="row" class="font-semibold text-anoraBlue">Home and garden</th><td>Espresso machines, refrigerators, robot vacuums, robot lawnmowers, cordless drills</td></tr>
+                            <tr><th scope="row" class="font-semibold text-anoraBlue">Outdoor and sport</th><td>Backpacks, sleeping bags, tents, running shoes</td></tr>
+                            <tr><th scope="row" class="font-semibold text-anoraBlue">Mobility</th><td>Bicycles, cars</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-[13px] leading-normal text-gray-500">* For confidentiality reasons, we do not show the brands, models, values or sources of the two mirrorless cameras. They are left out of the raw data entirely. They count in all results.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-x-12 gap-y-9 lg:grid-cols-2">
+                <div class="flex min-w-0 flex-col gap-2.5">
+                    <h3 class="text-xl font-bold text-anoraBlue">Reference</h3>
+                    <p class="text-[15px] leading-7 text-gray-700">Two people researched every spec once by hand, in a research tool that showed an AI suggestion and the source pages for each spec. Every suggestion was checked, against further sources where in doubt. About three in four held up and were accepted, the rest were corrected or researched from scratch. This first round is the “manual research” in every comparison. Its values were rechecked over several weeks, by several people and with targeted checks. 213 of the 1,656 first answers were corrected, and 31 more gained other accepted spellings. The reviewed values are the reference for SpecScout and for manual research alike.</p>
+                </div>
+                <div class="flex min-w-0 flex-col gap-2.5">
+                    <h3 class="text-xl font-bold text-anoraBlue">Grading</h3>
+                    <p class="text-[15px] leading-7 text-gray-700">Numbers count as right within a small tolerance per spec, after unit conversion. Text counts as right when spelled the same (case, accents and punctuation aside) or under an accepted other name. For dimensions, the order does not matter. “Does not apply to the product” and “not documented” are right answers when they match the reference.</p>
+                </div>
+                <div class="flex min-w-0 flex-col gap-2.5">
+                    <h3 class="text-xl font-bold text-anoraBlue">SpecScout</h3>
+                    <p class="text-[15px] leading-7 text-gray-700">As of 28 November 2026, one run over all 86 products. The time per product comes from the run of 24 November 2026 on the same products: 18.5 seconds on average, 95% in under 30 seconds. Confidence applies per value: one spec can have several values, such as several colours.</p>
+                </div>
+                <div class="flex min-w-0 flex-col gap-2.5">
+                    <h3 class="text-xl font-bold text-anoraBlue">Manual research</h3>
+                    <p class="text-[15px] leading-7 text-gray-700">Time from the research tool's logs: about 23 minutes per product on average. Breaks are left out: where more than 7 minutes passed between two entries, the gap does not count as working time. The times for 100 products are extrapolated: SpecScout with three products at a time, as batch search allows (100 × 18.5 seconds ÷ 3), manual research one product after another (100 × 23 minutes).</p>
+                </div>
+                <div class="flex min-w-0 flex-col gap-2.5">
+                    <h3 class="text-xl font-bold text-anoraBlue">Limits</h3>
+                    <p class="text-[15px] leading-7 text-gray-700"><strong class="font-semibold text-anoraBlue">Our own test.</strong> We chose the products and specs and built the reference ourselves. That is why we publish the <a href="#raw-data" class="font-medium text-anoraTealHover hover:underline">raw data</a>, so every grade can be checked.</p>
+                    <p class="text-[15px] leading-7 text-gray-700"><strong class="font-semibold text-anoraBlue">One test set, one run.</strong> Numbers move by about a point between runs.</p>
+                    <p class="text-[15px] leading-7 text-gray-700"><strong class="font-semibold text-anoraBlue">Current products only.</strong> The test says nothing about older or discontinued devices.</p>
+                    <p class="text-[15px] leading-7 text-gray-700"><strong class="font-semibold text-anoraBlue">Few products per category.</strong> With mostly four products per category, results for single categories are pointers only.</p>
+                </div>
+            </div>
+
+            <div id="raw-data" class="flex scroll-mt-20 flex-wrap items-center justify-between gap-5 rounded-xl border border-gray-200 bg-white p-7">
+                <div class="flex min-w-0 max-w-3xl flex-col gap-1.5">
+                    <h3 class="text-xl font-bold text-anoraBlue">Raw data</h3>
+                    <p class="text-[15px] leading-relaxed text-gray-700">All 1,568 specs of 84 products with the reference value, SpecScout's values, confidence and sources, the manual research's value, and the grade of both. The two mirrorless cameras are left out of it for confidentiality reasons; the numbers on this page include them.</p>
+                </div>
+                <a href="../downloads/specscout-benchmark.csv" download class="inline-flex items-center gap-2 rounded-brand border border-anoraTeal bg-white px-5 py-3 text-[15px] font-semibold text-anoraTealHover transition hover:bg-anoraTeal/10"><svg class="lucide lucide-file-text h-[18px] w-[18px]" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Download the CSV</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-anoraBlue py-14 text-center md:py-20">
+        <div class="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4">
+            <h2 class="text-3xl font-bold text-white md:text-[34px]">Try SpecScout on your own products.</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://specscout.anora-systems.com/access" class="rounded-brand bg-anoraOrange px-7 py-4 text-lg font-bold text-white shadow-sm transition hover:bg-anoraOrangeHover">Start free</a>
+                <a href="enterprise" class="rounded-brand border border-white/30 px-7 py-4 text-lg font-medium text-white transition hover:border-white">Request Enterprise</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <script src="../js/time-calculator.js"></script>
+
+    <footer class="mt-auto border-t border-white/10 bg-anoraBlue text-sm text-onBlue">
+        <div class="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:grid-cols-4 lg:px-8">
+            <div class="md:col-span-3 lg:col-span-1">
+                <p class="font-outfit text-xl tracking-tight text-white">Spec<span class="text-anoraTeal">Scout</span></p>
+                <p class="mt-3 leading-relaxed">Anora Systems<br>Briachstraße 10<br>88250 Weingarten</p>
+                <p class="mt-3"><a href="mailto:info@anora-systems.com" class="whitespace-nowrap transition hover:text-white">info@anora-systems.com</a></p>
+                <div class="mt-4 flex gap-3">
+                    <a href="https://www.linkedin.com/company/anora-systems" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:bg-[#0077b5] hover:text-white" aria-label="Anora Systems on LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/orgs/ANORA-Systems" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:bg-white hover:text-anoraBlue" aria-label="Anora Systems on GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <p class="font-semibold text-white">SpecScout</p>
+                <ul class="mt-2 space-y-1 md:mt-3 md:space-y-2">
+                    <li><a href="./" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Product</a></li>
+                    <li><a href="recommerce" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Re-commerce</a></li>
+                    <li><a href="pricing" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Pricing</a></li>
+                    <li><a href="benchmark" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Benchmark</a></li>
+                    <li><a href="enterprise" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Enterprise</a></li>
+                    <li><a href="security" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Security &amp; Data</a></li>
+                    <li><a href="api-documentation" class="inline-block py-1 transition hover:text-white md:inline md:py-0">API documentation</a></li>
+                    <li><a href="https://specscout.anora-systems.com/access" class="inline-block py-1 transition hover:text-white md:inline md:py-0">SpecScout Web App</a></li>
+                    <li><a href="https://dashboard.anora-systems.com/auth/login" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Dashboard</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-semibold text-white">Company</p>
+                <ul class="mt-2 space-y-1 md:mt-3 md:space-y-2">
+                    <li><a href="about" class="inline-block py-1 transition hover:text-white md:inline md:py-0">About us</a></li>
+                    <li><a href="contact" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-semibold text-white">Legal</p>
+                <ul class="mt-2 space-y-1 md:mt-3 md:space-y-2">
+                    <li><a href="legal" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Imprint</a></li>
+                    <li><a href="privacy" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Privacy Policy</a></li>
+                    <li><a href="terms" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Terms &amp; Conditions</a></li>
+                    <li><a href="service-providers" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Service providers</a></li>
+                    <li><a href="open-source-licenses" class="inline-block py-1 transition hover:text-white md:inline md:py-0">Open-source licenses</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10">
+            <p class="mx-auto max-w-7xl px-4 py-5 text-center text-xs text-onBlueMuted sm:px-6 lg:px-8">&copy; <span data-current-year>2026</span> Anora Systems. All rights reserved.</p>
+            <script>document.querySelectorAll("[data-current-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+        </div>
+    </footer>
+
+    <script src="../js/keep-fields.js"></script>
+</body>
+</html>
